@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolinha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header">
+        <a href="../menu/menu.html" class="btn-menu">Menu</a>
+        <div id="speed-control">
+            <label for="spee-d">Velocidade da Nave:</label>
+            <select id="speed">
+                <option value="5000" data-meta="10">Muito Lenta</option>
+                <option value="3000" data-meta="20">Lenta</option>
+                <option value="2000" data-meta="30">Média</option>
+                <option value="1000" data-meta="40">Rápida</option>
+                <option value="500" data-meta="50">Muito Rápida</option>
+            </select>
+        </div>
+        <button id="start-button">Iniciar Jogo</button>
+        <div id="game-info">
+            <div id="time">Tempo: 30s</div>
+            <div id="score">Acertos: 0</div>
+            <div id="goal">Meta: 0</div>
+        </div>
+    </div>
+    <div id="ball">
+        <img src="nave-espacial.png" alt="Icone">
+    </div>
+    <div id="congrats-message" class="hidden">
+        <div>PARABÉNS!</div>
+        <div>Tente a próxima velocidade!</div>
+        <div class="fireworks"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

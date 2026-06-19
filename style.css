@@ -1,0 +1,123 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('universe.jpg'); /* Substitua 'sua-imagem-de-fundo.jpg' pelo nome do seu arquivo de imagem */
+    background-size: cover;
+    background-position: center;
+    flex-direction: column;
+    position: relative;
+    background-color: #f0f0f0; /* Cor de fallback caso a imagem não carregue */
+}
+
+#header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #270b84, #617880), url('estrela.jpg'); /* Adiciona a imagem de fundo e mantém o gradiente */
+    
+    background-size: cover;
+    padding: 20px 20px; /* Aumenta a altura do cabeçalho */
+    box-shadow: 0 4px 8px rgba(3, 128, 3, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 10;
+    color: #f0f0f0;
+}
+
+.btn-menu {
+    background-color: #044c35; /* Cor azul padrão do Bootstrap */
+    color: #fff; /* Texto branco */
+    border: none; /* Remove a borda */
+    padding: 6px 14px;
+    border-radius: 5px;
+}
+
+#start-button {
+    padding: 3px 10px;
+    border-radius: 5px;
+}
+.btn-menu:hover {
+    background-color: #0056b3; /* Cor de fundo ao passar o mouse */
+    color: #fff; /* Texto branco */
+}
+
+#speed-control {
+    display: flex;
+    align-items: center;
+    
+}
+
+#game-info {
+    display: flex;
+    align-items: center; /* Alinha os itens horizontalmente */
+    gap: 20px; /* Espaçamento entre os itens */
+}
+
+#ball {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+#ball img {
+    width: 50px; /* Ajuste o tamanho conforme necessário */
+    height: 50px; /* Ajuste o tamanho conforme necessário */
+}
+
+#start-button {
+    margin-left: 20px;
+}
+
+#speed {
+    padding: 1px 5px;
+    border-radius: 5px;
+    margin-left: 5px;
+}
+
+.hidden {
+    display: none;
+}
+
+#congrats-message {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 80px; /* Ajustar para aparecer abaixo do cabeçalho */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 80px); /* Ajustar para não cobrir o cabeçalho */
+    color: white;
+    font-size: 2em;
+    z-index: 1000;
+    text-align: center;
+    background: linear-gradient(135deg, #270b84, #0bbc0b);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+}
+
+#congrats-message.visible {
+    display: flex;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.fireworks {
+    width: 100px;
+    height: 100px;
+    background: url('fireworks.gif') center center no-repeat;
+    background-size: cover;
+}
