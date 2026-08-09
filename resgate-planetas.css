@@ -1,0 +1,173 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-image: url('universe2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: #0b0c2a;
+}
+
+#header {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(135deg, #270b84, #617880), url('estrela.jpg');
+    background-size: cover;
+    padding: 14px 20px;
+    box-shadow: 0 4px 8px rgba(3, 128, 3, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 10;
+    color: #f0f0f0;
+}
+
+#header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-menu {
+    background-color: #044c35;
+    color: #fff;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-menu:hover {
+    background-color: #0056b3;
+    color: #fff;
+}
+
+#difficulty-control {
+    display: flex;
+    align-items: center;
+}
+
+#difficulty {
+    padding: 3px 6px;
+    border-radius: 5px;
+    margin-left: 5px;
+}
+
+#game-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.95rem;
+}
+
+#score-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#record {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+#play-area {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.hint {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f0f0f0;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.slot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 3px dashed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 700;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot.filled {
+    border-style: solid;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+.planet {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.55);
+    font-weight: 700;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    transition: box-shadow 0.15s ease;
+    z-index: 20;
+}
+
+.planet.dragging {
+    cursor: grabbing;
+    z-index: 50;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.planet.correct {
+    pointer-events: none;
+    cursor: default;
+    animation: settlePulse 0.5s ease-out;
+}
+
+.planet.shake {
+    animation: shakeReturn 0.4s ease;
+}
+
+@keyframes settlePulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+    100% { box-shadow: 0 0 0 24px rgba(255, 255, 255, 0); }
+}
+
+@keyframes shakeReturn {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    20% { transform: translate(-50%, -50%) translateX(-8px) rotate(-6deg); }
+    40% { transform: translate(-50%, -50%) translateX(8px) rotate(6deg); }
+    60% { transform: translate(-50%, -50%) translateX(-6px) rotate(-4deg); }
+    80% { transform: translate(-50%, -50%) translateX(6px) rotate(4deg); }
+}
+
+@media (max-width: 900px) {
+    #header {
+        justify-content: center;
+    }
+    #game-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

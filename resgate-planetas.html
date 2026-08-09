@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resgate dos Planetas</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="resgate-planetas.css">
+</head>
+<body>
+    <div id="header">
+        <div id="header-left">
+            <a href="../menu/menu.html" class="btn-menu">Menu</a>
+            <a href="index.html" class="nav-link">🚀 Nave Espacial</a>
+        </div>
+        <div id="difficulty-control">
+            <label for="difficulty">Dificuldade:</label>
+            <select id="difficulty">
+                <option value="3" data-time="60">Fácil</option>
+                <option value="5" data-time="45" selected>Médio</option>
+                <option value="7" data-time="30">Difícil</option>
+            </select>
+        </div>
+        <button id="start-button">Iniciar Jogo</button>
+        <div id="game-info">
+            <div id="time" aria-live="polite">Tempo: 45s</div>
+            <div id="score-wrap">
+                <div id="score" aria-live="polite">Acertos: 0</div>
+                <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
+            <div id="goal">Meta: 0</div>
+            <div id="record">Recorde: 0</div>
+        </div>
+        <button id="mute-button" aria-label="Desativar som">🔊</button>
+    </div>
+
+    <div id="play-area">
+        <p id="hint" class="hint hidden">Arraste cada planeta até a órbita da mesma cor/letra!</p>
+    </div>
+
+    <div id="end-screen">
+        <div class="end-card">
+            <div class="fireworks hidden"></div>
+            <div class="end-icon"></div>
+            <h2 class="end-title"></h2>
+            <p class="end-subtitle"></p>
+            <div class="end-stats"></div>
+            <div class="end-record hidden"></div>
+            <div class="end-buttons"></div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="resgate-planetas.js"></script>
+</body>
+</html>

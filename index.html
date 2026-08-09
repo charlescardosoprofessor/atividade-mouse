@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bolinha</title>
+    <title>Nave Espacial</title>
+    <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="header">
-        <a href="../menu/menu.html" class="btn-menu">Menu</a>
+        <div id="header-left">
+            <a href="../menu/menu.html" class="btn-menu">Menu</a>
+            <a href="resgate-planetas.html" class="nav-link">🪐 Resgate dos Planetas</a>
+        </div>
         <div id="speed-control">
-            <label for="spee-d">Velocidade da Nave:</label>
+            <label for="speed">Velocidade da Nave:</label>
             <select id="speed">
                 <option value="5000" data-meta="10">Muito Lenta</option>
                 <option value="3000" data-meta="20">Lenta</option>
@@ -21,22 +25,34 @@
         </div>
         <button id="start-button">Iniciar Jogo</button>
         <div id="game-info">
-            <div id="time">Tempo: 30s</div>
-            <div id="score">Acertos: 0</div>
+            <div id="time" aria-live="polite">Tempo: 30s</div>
+            <div id="score-wrap">
+                <div id="score" aria-live="polite">Acertos: 0</div>
+                <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
             <div id="goal">Meta: 0</div>
+            <div id="record">Recorde: 0</div>
+        </div>
+        <button id="mute-button" aria-label="Desativar som">🔊</button>
+    </div>
+
+    <div id="ball">
+        <img src="nave-espacial.png" alt="Nave espacial">
+    </div>
+
+    <div id="end-screen">
+        <div class="end-card">
+            <div class="fireworks hidden"></div>
+            <div class="end-icon"></div>
+            <h2 class="end-title"></h2>
+            <p class="end-subtitle"></p>
+            <div class="end-stats"></div>
+            <div class="end-record hidden"></div>
+            <div class="end-buttons"></div>
         </div>
     </div>
-    <div id="ball">
-        <img src="nave-espacial.png" alt="Icone">
-    </div>
-    <div id="congrats-message" class="hidden">
-        <div>PARABÉNS!</div>
-        <div>Tente a próxima velocidade!</div>
-        <div class="fireworks"></div>
-    </div>
+
+    <script src="shared.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
-
-
-

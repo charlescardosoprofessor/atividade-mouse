@@ -1,0 +1,261 @@
+/* Design tokens e componentes reutilizados pelas atividades de treino de mouse */
+
+:root {
+    --color-bg-dark: #0b0c2a;
+    --color-primary: #270b84;
+    --color-accent: #0bbc0b;
+    --color-success: #12c48b;
+    --color-danger: #ff4d5e;
+    --color-warning: #ffb020;
+    --color-text: #f0f0f0;
+    --radius-sm: 6px;
+    --radius-md: 14px;
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Botões */
+.btn-primary,
+.btn-secondary,
+.btn-menu,
+#start-button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 18px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-accent), #17e08a);
+    color: #06210f;
+}
+
+.btn-primary:hover,
+.btn-menu:hover,
+#start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--color-text);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+}
+
+#mute-button {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+#mute-button:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
+}
+
+.nav-link {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    opacity: 0.85;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    opacity: 1;
+}
+
+/* Barra de progresso da meta */
+.progress-track {
+    width: 130px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.25s ease, background-color 0.25s ease;
+    background-color: var(--color-danger);
+}
+
+/* Urgência do timer */
+.urgent {
+    color: var(--color-danger) !important;
+    animation: pulseUrgent 0.6s ease-in-out infinite;
+}
+
+@keyframes pulseUrgent {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+/* Texto flutuante (combo, acerto, erro) */
+.floating-text {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    z-index: 500;
+    animation: floatUp 0.9s ease-out forwards;
+}
+
+.floating-text.miss { color: var(--color-danger); font-size: 0.9rem; }
+.floating-text.combo { color: var(--color-warning); font-size: 1.4rem; }
+.floating-text.success { color: var(--color-success); }
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+    30% { transform: translate(-50%, -140%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -220%) scale(1); }
+}
+
+/* Burst circular no ponto do clique */
+.hit-burst {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 3px solid var(--color-success);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 400;
+    animation: burstRing 0.45s ease-out forwards;
+}
+
+.hit-burst.miss-burst { border-color: var(--color-danger); }
+
+@keyframes burstRing {
+    0% { width: 8px; height: 8px; opacity: 0.9; }
+    100% { width: 70px; height: 70px; opacity: 0; }
+}
+
+/* Tela de fim de jogo */
+#end-screen {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 6, 30, 0.72);
+    backdrop-filter: blur(3px);
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#end-screen.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.end-card {
+    background: linear-gradient(160deg, #1c1257, #0b0c2a);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: 32px 40px;
+    text-align: center;
+    color: var(--color-text);
+    min-width: 300px;
+    max-width: 90vw;
+    box-shadow: var(--shadow-soft);
+    animation: cardPop 0.35s ease;
+}
+
+@keyframes cardPop {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.end-icon { font-size: 2.6rem; margin-bottom: 8px; }
+.end-title { margin: 0 0 4px; font-size: 1.6rem; }
+#end-screen.success .end-title { color: var(--color-success); }
+#end-screen.failure .end-title { color: var(--color-warning); }
+.end-subtitle { margin: 0 0 18px; opacity: 0.85; font-size: 0.95rem; }
+
+.end-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.end-stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.end-record { margin-bottom: 14px; font-weight: 700; color: var(--color-warning); }
+.end-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Confete/fogos em CSS puro (sem depender de imagem externa) */
+.fireworks {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    margin: 0 auto 10px;
+}
+
+.fireworks::before,
+.fireworks::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #ffd166 0 6px, transparent 7px) 50% 10%,
+        radial-gradient(circle, #06d6a0 0 6px, transparent 7px) 85% 35%,
+        radial-gradient(circle, #ef476f 0 6px, transparent 7px) 15% 35%,
+        radial-gradient(circle, #118ab2 0 6px, transparent 7px) 50% 85%,
+        radial-gradient(circle, #ffd166 0 6px, transparent 7px) 85% 75%,
+        radial-gradient(circle, #06d6a0 0 6px, transparent 7px) 15% 75%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: burstFireworks 1.4s ease-out infinite;
+}
+
+.fireworks::after { animation-delay: 0.7s; }
+
+@keyframes burstFireworks {
+    0% { opacity: 0; transform: scale(0.3); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.3); }
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 720px) {
+    .end-card { padding: 24px 20px; }
+    .progress-track { width: 90px; }
+}
